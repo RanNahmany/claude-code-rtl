@@ -2,7 +2,7 @@
 	"name": "claude-code-rtl-hebrew",
 	"displayName": "Claude Code RTL Support (Hebrew)",
 	"description": "RTL for Claude Code in VS Code: Hebrew, Arabic & Persian (Farsi) right-to-left in the chat, AskUserQuestion, Plan preview & prompt box. Code stays LTR. Works with the new look.",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"publisher": "RanNahmany",
 	"author": {
 		"name": "Ran Nahmany"
@@ -60,7 +60,7 @@
 		"cursor",
 		"windsurf",
 		"new look",
-		"mixed direction"
+		"rtl toggle"
 	],
 	"activationEvents": [
 		"onStartupFinished"
@@ -94,6 +94,11 @@
 					"type": "string",
 					"default": "",
 					"markdownDescription": "Font for right-to-left text (for example `Heebo`, `Rubik`, `Vazirmatn`). Leave empty to keep Claude Code's font. The font must be installed on your computer."
+				},
+				"claudeCodeRtl.showToggle": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "Show a direction button (**Auto / RTL / LTR**) in the Claude Code panel's header, next to the session buttons. Clicking it switches the direction of the open panel right away."
 				},
 				"claudeCodeRtl.showStatusBar": {
 					"type": "boolean",

@@ -21,6 +21,7 @@ function options(): PatchOptions {
         mode: c.get<'auto' | 'rtl' | 'off'>('mode', 'auto'),
         textFont: (c.get<string>('textFont', '') || '').trim(),
         planPreview: c.get<boolean>('planPreview', true),
+        showToggle: c.get<boolean>('showToggle', true),
         version: String(ctx.extension.packageJSON.version),
     };
 }

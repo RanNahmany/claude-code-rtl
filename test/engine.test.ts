@@ -9,9 +9,9 @@ const quiet = new VirtualConsole();
 
 const engine = fs.readFileSync(new URL('../dist/webview.js', import.meta.url), 'utf8');
 
-async function run(html: string, mode = 'auto') {
+async function run(html: string, mode = 'auto', extra: Record<string, unknown> = {}) {
     const dom = new JSDOM(`<!DOCTYPE html><html><head></head><body>${html}</body></html>`, { runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: quiet });
-    dom.window.eval(`window.__CCRTL_CONFIG__ = { mode: ${JSON.stringify(mode)} };`);
+    dom.window.eval(`window.__CCRTL_CONFIG__ = ${JSON.stringify({ mode, ...extra })};`);
     dom.window.eval(engine);
     await new Promise(r => setTimeout(r, 50));
     return dom.window.document;
@@ -98,4 +98,58 @@ test('literal \\u200F escapes are removed outside code', async () => {
 test('mode "off" does nothing', async () => {
     const doc = await run(`<p>שלום עולם</p>`, 'off');
     assert.equal(doc.querySelector('p')!.hasAttribute('dir'), false);
+});
+
+test('the header button switches Auto -> RTL -> LTR -> Auto live', async () => {
+    const doc = await run(`
+      <div class="header_x"><button class="iconButton_x" aria-label="Bookmarks"></button><button class="iconButton_x" aria-label="Session history"></button></div>
+      <span class="root_abc"><p>Hello world, this is English</p><p>שלום עולם</p><pre><code>npm i</code></pre></span>
+      <div contenteditable="plaintext-only">שלום</div>`);
+    const btn = doc.getElementById('ccrtl-toggle') as HTMLButtonElement;
+    assert.ok(btn, 'button inserted');
+    assert.equal(btn.parentElement!.className, 'header_x');
+    assert.equal(btn.nextElementSibling!.getAttribute('aria-label'), 'Bookmarks');
+    assert.equal(btn.className, 'iconButton_x');
+    assert.equal(btn.textContent, 'Auto');
+    const [en, he] = Array.from(doc.querySelectorAll('p'));
+    const box = doc.querySelector('[contenteditable]')!;
+    assert.equal(en.getAttribute('dir'), 'ltr');
+    assert.equal(he.getAttribute('dir'), 'rtl');
+
+    btn.click();
+    assert.equal(btn.textContent, 'RTL');
+    assert.equal(en.getAttribute('dir'), 'rtl');
+    assert.equal(doc.querySelector('pre')!.getAttribute('dir'), 'ltr');
+
+    btn.click();
+    assert.equal(btn.textContent, 'LTR');
+    assert.equal(en.getAttribute('dir'), 'ltr');
+    assert.equal(he.getAttribute('dir'), 'ltr');
+    assert.equal(box.getAttribute('dir'), 'ltr');
+
+    btn.click();
+    assert.equal(btn.textContent, 'Auto');
+    assert.equal(he.getAttribute('dir'), 'rtl');
+    assert.equal(box.getAttribute('dir'), 'rtl');
+});
+
+test('the button comes back when the header re-renders, and can be hidden', async () => {
+    const doc = await run(`<div class="header_x"><button aria-label="New session"></button></div>`);
+    const header = doc.querySelector('.header_x')!;
+    header.innerHTML = '<button aria-label="New session"></button>';
+    await tick();
+    assert.ok(doc.getElementById('ccrtl-toggle'));
+    const hidden = await run(`<div class="header_x"><button aria-label="New session"></button></div>`, 'auto', { showToggle: false });
+    assert.equal(hidden.getElementById('ccrtl-toggle'), null);
+});
+
+test('tool rows are never flipped, in any mode', async () => {
+    const doc = await run(`
+      <div class="header_x"><button aria-label="New session"></button></div>
+      <details class="toolUse_x"><summary class="toolSummary_x">Claude's plan <bdi>שינוי צבע הכפתור</bdi></summary></details>
+      <span class="root_abc"><p>Plain English paragraph</p></span>`);
+    assert.equal(doc.querySelector('summary')!.hasAttribute('dir'), false);
+    (doc.getElementById('ccrtl-toggle') as HTMLButtonElement).click();
+    assert.equal(doc.querySelector('summary')!.hasAttribute('dir'), false);
+    assert.equal(doc.querySelector('p')!.getAttribute('dir'), 'rtl');
 });

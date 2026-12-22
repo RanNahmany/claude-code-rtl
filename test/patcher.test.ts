@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { applyPlan, applyWebview, escapeForTemplate, stripBetween, JS_START, JS_END, PLAN_START, PLAN_END } from '../src/patcher.ts';
 
-const opts = { mode: 'auto' as const, textFont: '', planPreview: true, version: '0.1.0' };
+const opts = { mode: 'auto' as const, textFont: '', planPreview: true, showToggle: true, version: '0.1.0' };
 
 test('webview patch is idempotent and removable byte for byte', () => {
     const original = 'console.log(1);\n';

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- A **⇄ Auto / RTL / LTR** button in the Claude Code panel's header switches the open panel's direction right away, with no reload. Turn it off with `claudeCodeRtl.showToggle`.
+- Claude Code's tool rows (Plan mode, Write, Claude's plan) keep their own layout and are never flipped.
+
 ## 1.0.0
 
 First release.

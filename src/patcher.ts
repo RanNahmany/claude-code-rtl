@@ -31,6 +31,7 @@ export interface PatchOptions {
     mode: 'auto' | 'rtl' | 'off';
     textFont: string;
     planPreview: boolean;
+    showToggle: boolean;
     version: string;
 }
 
@@ -77,7 +78,7 @@ export async function findInstalls(extensionsDir: string): Promise<ClaudeInstall
 }
 
 export function makeStamp(opts: PatchOptions): string {
-    return `${opts.version}|${opts.mode}|${opts.textFont}|${opts.planPreview ? 'plan' : 'noplan'}`;
+    return `${opts.version}|${opts.mode}|${opts.textFont}|${opts.planPreview ? 'plan' : 'noplan'}|${opts.showToggle ? 'toggle' : 'notoggle'}`;
 }
 
 function readStamp(content: string): string | null {
@@ -115,7 +116,7 @@ export function stripBetween(content: string, start: string, end: string, leadin
 }
 
 export function buildWebviewBlock(payload: string, opts: PatchOptions): string {
-    const config = JSON.stringify({ mode: opts.mode, textFont: opts.textFont, version: opts.version });
+    const config = JSON.stringify({ mode: opts.mode, textFont: opts.textFont, showToggle: opts.showToggle, version: opts.version });
     return `\n${JS_START}/*stamp:${makeStamp(opts).replace(/\*\//g, '')}*/\n;(function(){try{window.__CCRTL_CONFIG__=${config};\n${payload}\n}catch(e){console.warn('[claude-code-rtl]',e)}})();\n${JS_END}`;
 }
 
@@ -140,7 +141,7 @@ export function applyPlan(original: string, payload: string, opts: PatchOptions)
     if (bodyEnd === -1) return null;
     // the template must be a template literal with a nonce placeholder, as in every version so far
     if (clean.indexOf('{{NONCE}}', anchor) === -1 || clean.indexOf('{{NONCE}}', anchor) > bodyEnd) return null;
-    const config = JSON.stringify({ mode: opts.mode, textFont: opts.textFont, version: opts.version });
+    const config = JSON.stringify({ mode: opts.mode, textFont: opts.textFont, showToggle: opts.showToggle, version: opts.version });
     const script = `window.__CCRTL_CONFIG__=${config};\n${payload}`;
     const block = `${PLAN_START}<script nonce="{{NONCE}}">${escapeForTemplate(script)}</script>${PLAN_END}`;
     return clean.slice(0, bodyEnd) + block + clean.slice(bodyEnd);

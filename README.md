@@ -43,7 +43,17 @@ That's it. There is nothing to configure.
 
 ![Hebrew answer with a table, code blocks and lists](https://raw.githubusercontent.com/RanNahmany/claude-code-rtl/main/images/answer-after.png)
 
-## Modes
+## Switch direction from the Claude Code panel
+
+A **⇄ Auto** button sits in the Claude Code panel's header, next to the session buttons. Click it to switch the open panel between:
+
+- **Auto**: each paragraph follows its own text
+- **RTL**: everything right-to-left
+- **LTR**: everything left-to-right
+
+It changes the panel right away, with no reload. Code always stays left-to-right, and Claude Code's own tool rows keep their layout. Turn the button off with `claudeCodeRtl.showToggle`.
+
+## Default mode
 
 Click **RTL Auto** in the status bar, or run **Claude Code RTL: Choose Text Direction Mode** from the Command Palette:
 
@@ -58,6 +68,7 @@ Click **RTL Auto** in the status bar, or run **Claude Code RTL: Choose Text Dire
 | `claudeCodeRtl.mode` | `auto` | `auto`, `rtl` or `off` |
 | `claudeCodeRtl.planPreview` | `true` | Apply RTL to the Plan preview |
 | `claudeCodeRtl.textFont` | empty | A font for right-to-left text, for example `Heebo`, `Rubik`, `Vazirmatn` or `Noto Naskh Arabic` (must be installed) |
+| `claudeCodeRtl.showToggle` | `true` | Show the Auto / RTL / LTR button in the panel's header |
 | `claudeCodeRtl.showStatusBar` | `true` | Show the mode in the status bar |
 
 ## FAQ
@@ -114,7 +125,17 @@ Tested on VS Code 1.150 (macOS) with Claude Code 2.1.355, new look. It runs wher
 - **תצוגת ה-Plan** מוצגת מימין לשמאל, כולל טבלאות.
 - **קוד נשאר משמאל לימין**: בלוקי קוד, קוד בתוך שורה, השוואות קבצים (diff) והטרמינל.
 
-### מצבים
+### החלפת כיוון מתוך החלון של Claude Code
+
+בשורה העליונה של החלון, ליד כפתורי השיחה, יש כפתור **⇄ Auto**. כל לחיצה מחליפה את הכיוון של החלון הפתוח, מיד ובלי טעינה מחדש:
+
+- **Auto**: כל פסקה לפי הטקסט שלה
+- **RTL**: הכול מימין לשמאל
+- **LTR**: הכול משמאל לימין
+
+קוד נשאר תמיד משמאל לימין.
+
+### ברירת המחדל
 
 לוחצים על **RTL Auto** בשורת הסטטוס: **Auto** (כל קטע לפי הטקסט שלו), **Always RTL** (הכול מימין לשמאל חוץ מקוד) או **Off** (Claude Code חוזר למקור).
 
@@ -152,6 +173,7 @@ Tested on VS Code 1.150 (macOS) with Claude Code 2.1.355, new look. It runs wher
 - **الجمل العربية التي تبدأ بكلمة إنجليزية**، مثل جملة تبدأ بـ Claude Code، تظهر من اليمين إلى اليسار كما يجب.
 - **الإجابات:** كل فقرة وعنوان وقائمة وجدول يأخذ اتجاهه حسب نصه.
 - **مربع الكتابة** يغيّر اتجاهه أثناء الكتابة.
+- **زر ⇄ في أعلى نافذة Claude Code** يبدّل الاتجاه فوراً بين Auto وRTL وLTR.
 - **الكود يبقى من اليسار إلى اليمين.**
 
 </div>
@@ -174,6 +196,7 @@ Tested on VS Code 1.150 (macOS) with Claude Code 2.1.355, new look. It runs wher
 - **پنجرهٔ سؤال‌های Claude (AskUserQuestion) به فارسی:** کل پنجره راست به چپ می‌شود.
 - **جمله‌هایی که با یک کلمهٔ انگلیسی شروع می‌شوند** درست نمایش داده می‌شوند.
 - **پاسخ‌ها:** هر پاراگراف، عنوان، فهرست و جدول جهت خودش را می‌گیرد.
+- **دکمهٔ ⇄ در بالای پنجرهٔ Claude Code** جهت را فوراً بین Auto و RTL و LTR عوض می‌کند.
 - **کد همیشه چپ به راست می‌ماند.**
 
 </div>

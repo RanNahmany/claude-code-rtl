@@ -12,8 +12,11 @@ import { detectDir, hasRtl, LITERAL_BIDI_ESCAPE, type Dir } from './detect';
 interface Config {
     mode: 'auto' | 'rtl' | 'off';
     textFont: string;
+    showToggle: boolean;
     version: string;
 }
+
+type Override = 'auto' | 'rtl' | 'ltr';
 
 declare global {
     interface Window {
@@ -27,8 +30,11 @@ declare global {
     if (window.__CCRTL_RUNNING__) return;
     window.__CCRTL_RUNNING__ = true;
 
-    const cfg: Config = { mode: 'auto', textFont: '', version: '', ...(window.__CCRTL_CONFIG__ || {}) };
+    const cfg: Config = { mode: 'auto', textFont: '', showToggle: true, version: '', ...(window.__CCRTL_CONFIG__ || {}) };
     if (cfg.mode === 'off') return;
+
+    // The direction mode of this panel. Starts from the setting; the header button switches it live.
+    let override: Override = cfg.mode === 'rtl' ? 'rtl' : 'auto';
 
     const ATTR = 'data-ccrtl';            // the direction we set: "rtl" | "ltr"
     const ALIGN_ATTR = 'data-ccrtl-align'; // set when the element was hard-aligned left/right
@@ -45,6 +51,9 @@ declare global {
     const PANEL_TEXT_SEL = '[class*="questionTextLarge_"], [class*="questionHeader_"], [class*="optionLabel_"], [class*="optionDescription_"], [class*="navTabLabel_"], [class*="previewCaption_"], [class*="permissionRequestDescription_"], [class*="todoItem_"], [class*="answer"]';
     const INPUT_SEL = '[contenteditable]:not([contenteditable="false"]), textarea, input[type="text"], input[type="search"], input:not([type])';
     const SKIP_SEL = '[data-ccrtl-skip], script, style, noscript, template';
+    // Claude Code's own UI rows (tool calls and their timeline). They are layout, not prose: never
+    // flipped, in any mode. Claude Code isolates the user text inside them (<bdi>) by itself.
+    const TOOL_SEL = '[class*="toolUse_"], [class*="toolSummary_"], [class*="toolCall"], [class*="toolBody"], [class*="toolResult_"], [class*="toolName"]';
 
     // ── styles ────────────────────────────────────────────────────────────
     const css = `
@@ -60,6 +69,8 @@ ul[${ATTR}="rtl"], ol[${ATTR}="rtl"] { padding-left: 0 !important; padding-right
 blockquote[${ATTR}="rtl"] { border-left: none !important; border-right: var(--ccrtl-bq-border, 3px solid rgba(128,128,128,.5)) !important; padding-left: 0 !important; padding-right: var(--ccrtl-bq-pad, 12px) !important; }
 [${ATTR}="rtl"] :is(${CODE_SEL.split(', ').filter(s => !s.includes('svg') && !s.includes('math')).join(', ')}) { direction: ltr !important; unicode-bidi: isolate !important; }
 [${ATTR}="rtl"] :is(pre, [class*="codeBlockWrapper_"]) { text-align: left !important; }
+#ccrtl-toggle { width: auto !important; min-width: 0 !important; padding: 0 6px !important; gap: 4px; display: inline-flex !important; align-items: center; font-size: 11px; font-weight: 600; letter-spacing: .02em; font-family: var(--vscode-font-family); white-space: nowrap; }
+#ccrtl-toggle[data-state="rtl"], #ccrtl-toggle[data-state="ltr"] { color: var(--app-accent-color, var(--vscode-textLink-foreground)) !important; }
 /* AskUserQuestion: the highlight bar and the old look's floated option number */
 [${ATTR}="rtl"] [class*="optionHighlighted_"] { background-position: right center !important; }
 [${ATTR}="rtl"] [class*="optionHighlighted_"]:not([data-look="new"] *) { box-shadow: inset -2px 0 0 0 var(--app-accent-color, var(--vscode-focusBorder)) !important; }
@@ -106,9 +117,18 @@ ${cfg.textFont ? `[${ATTR}="rtl"], [${INPUT_ATTR}][dir="rtl"] { font-family: "${
     }
 
 
+    function decideFor(_el: Element, text: string): Dir | null {
+        return decide(text);
+    }
+
+    function inToolRow(el: Element): boolean {
+        return !!el.closest(TOOL_SEL);
+    }
+
     function decide(text: string): Dir | null {
-        if (cfg.mode === 'rtl') return /\S/.test(text) && /[^\d\s\p{P}\p{S}]/u.test(text) ? 'rtl' : null;
-        return detectDir(text);
+        if (override === 'auto') return detectDir(text);
+        // forced: any text with letters gets the forced direction
+        return /[^\d\s\p{P}\p{S}]/u.test(text) ? override : null;
     }
 
     function setDir(el: HTMLElement, dir: Dir | null): void {
@@ -149,7 +169,11 @@ ${cfg.textFont ? `[${ATTR}="rtl"], [${INPUT_ATTR}][dir="rtl"] { font-family: "${
     function processBlocks(root: ParentNode): void {
         for (const el of qsa(root, BLOCK_SEL)) {
             if (inCode(el) || skipped(el) || el.closest(INPUT_SEL)) continue;
-            setDir(el, decide(proseText(el)));
+            if (inToolRow(el)) {
+                setDir(el, null);
+                continue;
+            }
+            setDir(el, decideFor(el, proseText(el)));
         }
         for (const el of qsa(root, LIST_SEL)) {
             if (inCode(el) || skipped(el) || el.closest(INPUT_SEL)) continue;
@@ -193,10 +217,10 @@ ${cfg.textFont ? `[${ATTR}="rtl"], [${INPUT_ATTR}][dir="rtl"] { font-family: "${
                 continue;
             }
             if (parent.matches(BLOCK_SEL) || parent.closest(BLOCK_SEL) || inCode(parent) || skipped(parent)) continue;
-            if (parent.closest(INPUT_SEL)) continue;
+            if (parent.closest(INPUT_SEL) || inToolRow(parent)) continue;
             const target = blockOf(parent);
             if (!target || target.matches(`${BLOCK_SEL}, ${LIST_SEL}, ${TABLE_SEL}, ${PANEL_SEL}`)) continue;
-            const dir = decide(proseText(target));
+            const dir = decideFor(target, proseText(target));
             if (dir === 'rtl') target.setAttribute(LEAF_ATTR, '');
             setDir(target, dir);
         }
@@ -321,6 +345,7 @@ ${cfg.textFont ? `[${ATTR}="rtl"], [${INPUT_ATTR}][dir="rtl"] { font-family: "${
     }
 
     const watchedInputs = new WeakSet<Element>();
+    const inputUpdaters = new Set<() => void>();
     function watchInput(el: HTMLElement): void {
         if (watchedInputs.has(el) || inCode(el)) return;
         watchedInputs.add(el);
@@ -338,6 +363,7 @@ ${cfg.textFont ? `[${ATTR}="rtl"], [${INPUT_ATTR}][dir="rtl"] { font-family: "${
         el.addEventListener('keyup', update);
         el.addEventListener('paste', () => setTimeout(update, 0));
         new MutationObserver(update).observe(el, { childList: true, subtree: true, characterData: true });
+        inputUpdaters.add(() => (el.isConnected ? update() : undefined));
         update();
     }
 
@@ -373,6 +399,69 @@ ${cfg.textFont ? `[${ATTR}="rtl"], [${INPUT_ATTR}][dir="rtl"] { font-family: "${
         processInputs(root);
     }
 
+    // ── the header button: Auto → RTL → LTR, live, for this panel ────────
+    const TOGGLE_ID = 'ccrtl-toggle';
+    const NEXT: Record<Override, Override> = { auto: 'rtl', rtl: 'ltr', ltr: 'auto' };
+    const LABEL: Record<Override, string> = { auto: 'Auto', rtl: 'RTL', ltr: 'LTR' };
+    const HINT: Record<Override, string> = {
+        auto: 'each paragraph follows its own text',
+        rtl: 'everything right-to-left',
+        ltr: 'everything left-to-right',
+    };
+    const ICON =
+        '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M2.5 5h10M10 2.5 12.5 5 10 7.5"/><path d="M13.5 11h-10M6 8.5 3.5 11 6 13.5"/></svg>';
+
+    /** One of Claude Code's own header buttons (Bookmarks / Session history / New session). */
+    function headerAnchor(): HTMLElement | null {
+        return document.querySelector<HTMLElement>(
+            'button[aria-label="Bookmarks"], button[aria-label="Session history"], button[aria-label="New session"]',
+        );
+    }
+
+    function renderToggle(btn: HTMLElement): void {
+        const label = btn.querySelector('span');
+        if (label) label.textContent = LABEL[override];
+        const text = `Text direction: ${LABEL[override]} (${HINT[override]}). Click for ${LABEL[NEXT[override]]}.`;
+        btn.title = text;
+        btn.setAttribute('aria-label', text);
+        btn.setAttribute('data-state', override);
+    }
+
+    function ensureToggle(): void {
+        if (!cfg.showToggle) return;
+        const anchor = headerAnchor();
+        if (!anchor || !anchor.parentElement) return;
+        const existing = document.getElementById(TOGGLE_ID);
+        if (existing && existing.parentElement === anchor.parentElement) return;
+        existing?.remove();
+        const btn = document.createElement('button');
+        btn.id = TOGGLE_ID;
+        btn.type = 'button';
+        btn.className = anchor.className; // look like Claude Code's own header buttons
+        btn.setAttribute('data-ccrtl-skip', '');
+        btn.innerHTML = ICON + '<span></span>';
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            setOverride(NEXT[override]);
+        });
+        anchor.parentElement.insertBefore(btn, anchor);
+        renderToggle(btn);
+    }
+
+    function setOverride(next: Override): void {
+        override = next;
+        const btn = document.getElementById(TOGGLE_ID);
+        if (btn) renderToggle(btn);
+        try {
+            processAll(document);
+        } catch (e) {
+            console.warn('[claude-code-rtl]', e);
+        }
+        inputUpdaters.forEach(fn => fn());
+    }
+
     // ── scheduling ────────────────────────────────────────────────────────
     const pending = new Set<Element>();
     let scheduled = false;
@@ -391,6 +480,7 @@ ${cfg.textFont ? `[${ATTR}="rtl"], [${INPUT_ATTR}][dir="rtl"] { font-family: "${
 
     function flush(): void {
         scheduled = false;
+        ensureToggle();
         const roots = Array.from(pending);
         pending.clear();
         for (const r of roots) {
@@ -408,6 +498,7 @@ ${cfg.textFont ? `[${ATTR}="rtl"], [${INPUT_ATTR}][dir="rtl"] { font-family: "${
     function start(): void {
         installStyle();
         processAll(document);
+        ensureToggle();
         new MutationObserver(muts => {
             for (const m of muts) {
                 if (m.type === 'characterData') {
