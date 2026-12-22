@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Icon: a bigger RTL tag, near the bottom.
+
 ## 1.1.1
 
 - New icon.
