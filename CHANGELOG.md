@@ -1,5 +1,12 @@
 # Changelog
 
-## 0.1.0
+## 1.0.0
 
-- First release.
+First release.
+
+- AskUserQuestion: the whole window turns right-to-left for Hebrew, Arabic and Persian questions (tabs, numbers, radio buttons, checkboxes, selection bar, option preview).
+- Answers: each paragraph, heading, list, quote and table follows its own text; sentences that start with an English word are detected correctly.
+- Prompt box and the free-text "Other" answer switch direction while typing.
+- Plan preview reads right-to-left.
+- Code always stays left-to-right.
+- Works with Claude Code's new look. Re-applies itself when Claude Code updates; Off and uninstall restore Claude Code's files exactly.

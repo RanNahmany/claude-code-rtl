@@ -1,28 +1,66 @@
 {
 	"name": "claude-code-rtl",
-	"displayName": "RTL for Claude Code",
-	"description": "Right-to-left Hebrew, Arabic and Persian in the Claude Code panel: answers, AskUserQuestion, plan preview and the prompt box, with code kept left-to-right.",
-	"version": "0.1.0",
+	"displayName": "Claude Code RTL Support (Hebrew)",
+	"description": "RTL for Claude Code in VS Code: Hebrew, Arabic & Persian (Farsi) right-to-left in the chat, AskUserQuestion, Plan preview & prompt box. Code stays LTR. Works with the new look.",
+	"version": "1.0.0",
 	"publisher": "ran-nahmany",
+	"author": {
+		"name": "Ran Nahmany"
+	},
 	"license": "MIT",
+	"icon": "icon.png",
+	"galleryBanner": {
+		"color": "#262422",
+		"theme": "dark"
+	},
+	"pricing": "Free",
+	"homepage": "https://github.com/RanNahmany/claude-code-rtl#readme",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/RanNahmany/claude-code-rtl"
+	},
+	"bugs": {
+		"url": "https://github.com/RanNahmany/claude-code-rtl/issues"
+	},
 	"engines": {
 		"vscode": "^1.94.0"
 	},
 	"categories": [
+		"AI",
+		"Chat",
 		"Other"
 	],
 	"keywords": [
 		"rtl",
 		"right-to-left",
-		"bidi",
+		"claude code rtl",
+		"claude rtl",
 		"hebrew",
 		"arabic",
 		"persian",
 		"farsi",
-		"claude",
+		"urdu",
+		"bidi",
 		"claude code",
+		"claude",
 		"anthropic",
-		"askuserquestion"
+		"askuserquestion",
+		"plan mode",
+		"ai chat",
+		"hebrew support",
+		"arabic support",
+		"rtl support",
+		"text direction",
+		"עברית",
+		"ימין לשמאל",
+		"العربية",
+		"من اليمين إلى اليسار",
+		"فارسی",
+		"راست به چپ",
+		"cursor",
+		"windsurf",
+		"new look",
+		"mixed direction"
 	],
 	"activationEvents": [
 		"onStartupFinished"
@@ -30,7 +68,7 @@
 	"main": "./dist/extension.js",
 	"contributes": {
 		"configuration": {
-			"title": "RTL for Claude Code",
+			"title": "Claude Code RTL Support (Hebrew)",
 			"properties": {
 				"claudeCodeRtl.mode": {
 					"type": "string",
@@ -114,6 +152,5 @@
 		"esbuild": "^0.28.0",
 		"jsdom": "^26.0.0",
 		"typescript": "^5.6.0"
-	},
-	"icon": "icon.png"
+	}
 }

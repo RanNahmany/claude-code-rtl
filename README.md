@@ -1,38 +1,55 @@
-# RTL for Claude Code
+# Claude Code RTL Support (Hebrew)
 
-Right-to-left Hebrew, Arabic and Persian in the Claude Code panel of VS Code, with code kept left-to-right.
+**Right-to-left Hebrew, Arabic and Persian (Farsi) for Claude Code in VS Code.** Answers, AskUserQuestion, the Plan preview and the prompt box read right-to-left, and code stays left-to-right. Built for the current Claude Code extension, including its new look.
 
-Works with the current Claude Code extension, including its new look.
+[![Version](https://img.shields.io/visual-studio-marketplace/v/ran-nahmany.claude-code-rtl?label=Marketplace&color=D97757)](https://marketplace.visualstudio.com/items?itemName=ran-nahmany.claude-code-rtl)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/ran-nahmany.claude-code-rtl?color=D97757)](https://marketplace.visualstudio.com/items?itemName=ran-nahmany.claude-code-rtl)
+[![Rating](https://img.shields.io/visual-studio-marketplace/r/ran-nahmany.claude-code-rtl?color=D97757)](https://marketplace.visualstudio.com/items?itemName=ran-nahmany.claude-code-rtl&ssr=false#review-details)
 
-![AskUserQuestion in Hebrew, right-to-left](images/question-after.png)
+[עברית](#עברית) · [العربية](#العربية) · [فارسی](#فارسی)
+
+![Before and after: an AskUserQuestion window in Hebrew](https://raw.githubusercontent.com/RanNahmany/claude-code-rtl/main/images/demo.gif)
+
+## Install
+
+1. Install **Claude Code RTL Support (Hebrew)** from the Extensions view, or run `ext install ran-nahmany.claude-code-rtl` in Quick Open (`Ctrl+P` / `Cmd+P`).
+2. Click **Reload Window** when it asks.
+
+That's it. There is nothing to configure.
 
 ## What it fixes
 
-- **AskUserQuestion**: the whole question window turns right-to-left when the question is in Hebrew, Arabic or Persian. Tabs, option numbers, radio buttons, checkboxes and the selection bar move to the right, and the option preview reads right-to-left.
-- **Answers**: every paragraph, heading, list, quote and table gets its own direction, so a Hebrew answer with an English paragraph in the middle shows both correctly.
-- **Sentences that start in English**: "Claude Code הוא כלי ש..." is a Hebrew sentence. Plain first-letter detection gets it wrong; this extension looks at the whole sentence.
-- **The prompt box** switches direction as you type, and so does the free-text answer of a question.
-- **Plan preview**: headings, lists and tables in the plan read right-to-left.
-- **Code stays left-to-right**: code blocks, inline code, diffs and the terminal are never flipped.
-- Removes `‏`-style escapes that models sometimes print as visible text.
+- **AskUserQuestion in Hebrew, Arabic or Persian.** The whole question window turns right-to-left: tabs, option numbers, radio buttons, checkboxes and the selection bar move to the right, and the option preview reads right-to-left. English options in a Hebrew question line up on the right too.
+- **Sentences that start in English.** "Claude Code הוא כלי ש..." is a Hebrew sentence. Simple first-letter detection shows it left-to-right; this extension reads the whole sentence. `inline code`, file paths and links don't change the direction.
+- **Answers.** Every paragraph, heading, list, quote and table gets its own direction. A Hebrew answer with an English paragraph in the middle shows both correctly. Numbered lists keep their numbers next to the text.
+- **The prompt box** switches direction while you type, and so does the free-text "Other" answer in a question.
+- **Plan preview.** Headings, lists and tables in the plan read right-to-left, and tables sit on the right.
+- **Code stays left-to-right.** Code blocks, inline code, diffs and the terminal are never flipped.
+- Removes `\u200F`-style escapes that models sometimes print as visible text.
 
 | Before | After |
 |---|---|
-| ![before](images/question-before.png) | ![after](images/question-after.png) |
+| ![AskUserQuestion before](https://raw.githubusercontent.com/RanNahmany/claude-code-rtl/main/images/question-before.png) | ![AskUserQuestion after](https://raw.githubusercontent.com/RanNahmany/claude-code-rtl/main/images/question-after.png) |
 
-![Multi-select question](images/multiselect-after.png)
+**Multi-select question**
 
-![Plan preview](images/plan-after.png)
+![Multi-select AskUserQuestion in Hebrew](https://raw.githubusercontent.com/RanNahmany/claude-code-rtl/main/images/multiselect-after.png)
+
+**Plan preview**
+
+![Plan preview in Hebrew](https://raw.githubusercontent.com/RanNahmany/claude-code-rtl/main/images/plan-after.png)
+
+**An answer with a table, code and lists**
+
+![Hebrew answer with a table, code blocks and lists](https://raw.githubusercontent.com/RanNahmany/claude-code-rtl/main/images/answer-after.png)
 
 ## Modes
 
-Click **RTL Auto** in the status bar, or run **Claude Code RTL: Choose Text Direction Mode**:
+Click **RTL Auto** in the status bar, or run **Claude Code RTL: Choose Text Direction Mode** from the Command Palette:
 
 - **Auto** (default): each block follows its own text.
 - **Always RTL**: every text block is right-to-left; code stays left-to-right.
 - **Off**: Claude Code's original panel is restored.
-
-Changing the mode asks you to reload the window.
 
 ## Settings
 
@@ -40,26 +57,129 @@ Changing the mode asks you to reload the window.
 |---|---|---|
 | `claudeCodeRtl.mode` | `auto` | `auto`, `rtl` or `off` |
 | `claudeCodeRtl.planPreview` | `true` | Apply RTL to the Plan preview |
-| `claudeCodeRtl.textFont` | empty | A font for right-to-left text, for example `Heebo` or `Vazirmatn` (must be installed) |
+| `claudeCodeRtl.textFont` | empty | A font for right-to-left text, for example `Heebo`, `Rubik`, `Vazirmatn` or `Noto Naskh Arabic` (must be installed) |
 | `claudeCodeRtl.showStatusBar` | `true` | Show the mode in the status bar |
+
+## FAQ
+
+**Hebrew or Arabic text in Claude Code shows backwards or aligned to the left. Will this fix it?**
+Yes. That is exactly what it does, in the chat, in AskUserQuestion, in the Plan preview and in the prompt box.
+
+**Does Claude Code already support RTL on its own?**
+Partly. Recent versions give some answer paragraphs a direction, but the AskUserQuestion window, its preview, the prompt box and sentences that start with an English word are still left-to-right. This extension covers all of them.
+
+**My old RTL extension stopped working after a Claude Code update.**
+Claude Code's new look loads a different stylesheet, so extensions that only patch `index.css` no longer have any effect. This one doesn't depend on that file. Disable the old extension, so the two don't patch the same files.
+
+**What happens when Claude Code updates?**
+The new version is patched automatically, and you're asked to reload the window.
+
+**How do I remove it?**
+Choose **Off**, or uninstall the extension. Either one leaves Claude Code's files exactly as they were.
 
 ## How it works
 
-Claude Code doesn't offer a way for other extensions to style its panel, so this extension adds a small script to the installed Claude Code extension: one block at the end of `webview/index.js`, and one in the Plan preview template in `extension.js`. Both sit between markers, and a clean copy of each file is kept next to it.
+Claude Code doesn't let other extensions style its panel, so this extension adds a small script to the installed Claude Code extension: one block at the end of `webview/index.js`, and one in the Plan preview template in `extension.js`. Both sit between markers, and a clean copy of each file is kept next to it.
 
-- When Claude Code updates, the new version is patched automatically and you're asked to reload.
-- **Off**, or uninstalling this extension, removes the blocks and leaves Claude Code's files exactly as they were.
+The direction of each block is decided from its text, not from Claude Code's internal class names, so most of it keeps working when Claude Code changes its UI.
+
 - **Claude Code RTL: Repair** removes and re-applies the patch.
 - **Claude Code RTL: Show Status** lists every Claude Code version found and whether it's patched.
 
-Direction is decided from the text itself, not from Claude Code's internal class names, so most of it keeps working when Claude Code changes its UI.
+## Compatibility
 
-## Works with
+Tested on VS Code 1.150 (macOS) with Claude Code 2.1.355, new look. It runs wherever Claude Code runs, so it's built to work the same in VS Code-based editors such as Cursor and Windsurf, on Windows and Linux, and over Remote SSH and WSL.
 
-Tested on VS Code 1.150 (macOS) with Claude Code 2.1.355. It runs wherever Claude Code runs, so it's built to work the same in VS Code-based editors (Cursor, Windsurf and others), on Windows and Linux, and over Remote SSH and WSL.
+---
 
-If you also have another RTL extension for Claude Code installed, disable it, so the two don't patch the same files.
+<div dir="rtl">
 
-## Not affiliated with Anthropic
+## עברית
 
-This is an independent extension. Claude and Claude Code are trademarks of Anthropic.
+**תמיכה מלאה בעברית מימין לשמאל ב-Claude Code בתוך VS Code.** התשובות, חלונות השאלות (AskUserQuestion), תצוגת ה-Plan ותיבת הכתיבה מוצגים מימין לשמאל, והקוד נשאר משמאל לימין. עובד עם הגרסה העדכנית של Claude Code, כולל העיצוב החדש (new look).
+
+### התקנה
+
+1. מתקינים את **Claude Code RTL Support (Hebrew)** מחלון התוספים של VS Code.
+2. לוחצים **Reload Window** כשהתוסף מבקש.
+
+אין שום דבר להגדיר.
+
+### מה זה מתקן
+
+- **חלון השאלות של Claude (AskUserQuestion) בעברית.** כל החלון מתהפך: הלשוניות, המספרים, העיגולים ותיבות הסימון עוברים לימין, והתצוגה המקדימה של כל תשובה נקראת מימין לשמאל.
+- **משפטים שמתחילים באנגלית.** "Claude Code הוא כלי ש..." הוא משפט בעברית, והתוסף מציג אותו מימין לשמאל. קוד, נתיבי קבצים וקישורים בתוך המשפט לא משנים את הכיוון.
+- **תשובות.** כל פסקה, כותרת, רשימה, ציטוט וטבלה מקבלים כיוון לפי הטקסט שלהם. המספרים ברשימה ממוספרת נשארים צמודים לטקסט.
+- **תיבת הכתיבה** מחליפה כיוון תוך כדי הקלדה, וגם תשובה חופשית ב-Other.
+- **תצוגת ה-Plan** מוצגת מימין לשמאל, כולל טבלאות.
+- **קוד נשאר משמאל לימין**: בלוקי קוד, קוד בתוך שורה, השוואות קבצים (diff) והטרמינל.
+
+### מצבים
+
+לוחצים על **RTL Auto** בשורת הסטטוס: **Auto** (כל קטע לפי הטקסט שלו), **Always RTL** (הכול מימין לשמאל חוץ מקוד) או **Off** (Claude Code חוזר למקור).
+
+### שאלות נפוצות
+
+**העברית ב-Claude Code מוצגת הפוך או מיושרת לשמאל. זה יעזור?**
+כן. זה בדיוק מה שהתוסף מתקן, בצ'אט, בחלון השאלות, ב-Plan ובתיבת הכתיבה.
+
+**התוסף הישן שלי ל-RTL הפסיק לעבוד אחרי עדכון של Claude Code.**
+העיצוב החדש של Claude Code טוען קובץ עיצוב אחר, ולכן תוספים שמשנים רק את `index.css` כבר לא משפיעים. התוסף הזה לא תלוי בקובץ הזה. כדאי לכבות את התוסף הישן, כדי ששניהם לא ישנו את אותם קבצים.
+
+**איך מסירים?**
+בוחרים **Off** או מסירים את התוסף. בשני המקרים הקבצים של Claude Code חוזרים בדיוק למצבם המקורי.
+
+</div>
+
+---
+
+<div dir="rtl">
+
+## العربية
+
+**دعم كامل للعربية من اليمين إلى اليسار في Claude Code داخل VS Code.** تظهر الإجابات ونافذة الأسئلة (AskUserQuestion) ومعاينة الخطة (Plan) ومربع الكتابة من اليمين إلى اليسار، ويبقى الكود من اليسار إلى اليمين. يعمل مع أحدث إصدار من Claude Code، بما في ذلك التصميم الجديد.
+
+### التثبيت
+
+1. ثبّت **Claude Code RTL Support (Hebrew)** من نافذة الإضافات في VS Code.
+2. اضغط **Reload Window** عندما يُطلب منك.
+
+لا حاجة لأي إعداد.
+
+### ماذا يُصلح
+
+- **نافذة أسئلة Claude (AskUserQuestion) بالعربية:** تنقلب النافذة بالكامل، فتنتقل الأرقام وأزرار الاختيار إلى اليمين، وتُقرأ المعاينة من اليمين إلى اليسار.
+- **الجمل التي تبدأ بكلمة إنجليزية** مثل "Claude Code هو أداة..." تظهر من اليمين إلى اليسار.
+- **الإجابات:** كل فقرة وعنوان وقائمة وجدول يأخذ اتجاهه حسب نصه.
+- **مربع الكتابة** يغيّر اتجاهه أثناء الكتابة.
+- **الكود يبقى من اليسار إلى اليمين.**
+
+</div>
+
+---
+
+<div dir="rtl">
+
+## فارسی
+
+**پشتیبانی کامل از فارسی راست به چپ در Claude Code داخل VS Code.** پاسخ‌ها، پنجرهٔ سؤال‌ها (AskUserQuestion)، پیش‌نمایش Plan و کادر نوشتن راست به چپ نمایش داده می‌شوند و کد چپ به راست می‌ماند. با جدیدترین نسخهٔ Claude Code و طراحی جدید آن کار می‌کند. برای فونت فارسی، در تنظیمات `claudeCodeRtl.textFont` مقدار `Vazirmatn` را وارد کنید.
+
+### نصب
+
+1. افزونهٔ **Claude Code RTL Support (Hebrew)** را از بخش Extensions در VS Code نصب کنید.
+2. وقتی خواسته شد، روی **Reload Window** کلیک کنید.
+
+### چه چیزی را درست می‌کند
+
+- **پنجرهٔ سؤال‌های Claude (AskUserQuestion) به فارسی:** کل پنجره راست به چپ می‌شود.
+- **جمله‌هایی که با یک کلمهٔ انگلیسی شروع می‌شوند** درست نمایش داده می‌شوند.
+- **پاسخ‌ها:** هر پاراگراف، عنوان، فهرست و جدول جهت خودش را می‌گیرد.
+- **کد همیشه چپ به راست می‌ماند.**
+
+</div>
+
+---
+
+Claude and Claude Code are trademarks of Anthropic. This is an independent extension, not made or endorsed by Anthropic.
+
+[Report a problem](https://github.com/RanNahmany/claude-code-rtl/issues) · [Source code](https://github.com/RanNahmany/claude-code-rtl) · MIT License
