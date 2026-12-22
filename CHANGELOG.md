@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- New icon.
+
 ## 1.1.0
 
 - A **⇄ Auto / RTL / LTR** button in the Claude Code panel's header switches the open panel's direction right away, with no reload. Turn it off with `claudeCodeRtl.showToggle`.
