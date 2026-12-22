@@ -1,0 +1,10 @@
+**
+!dist/extension.js
+!dist/uninstall.js
+!dist/webview.js
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!icon.png
+!images/**

@@ -1,0 +1,119 @@
+{
+	"name": "claude-code-rtl",
+	"displayName": "RTL for Claude Code",
+	"description": "Right-to-left Hebrew, Arabic and Persian in the Claude Code panel: answers, AskUserQuestion, plan preview and the prompt box, with code kept left-to-right.",
+	"version": "0.1.0",
+	"publisher": "ran-nahmany",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.94.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"rtl",
+		"right-to-left",
+		"bidi",
+		"hebrew",
+		"arabic",
+		"persian",
+		"farsi",
+		"claude",
+		"claude code",
+		"anthropic",
+		"askuserquestion"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./dist/extension.js",
+	"contributes": {
+		"configuration": {
+			"title": "RTL for Claude Code",
+			"properties": {
+				"claudeCodeRtl.mode": {
+					"type": "string",
+					"enum": [
+						"auto",
+						"rtl",
+						"off"
+					],
+					"enumDescriptions": [
+						"Each paragraph, list, table, question and input follows its own text. Hebrew/Arabic/Persian is right-to-left, English stays left-to-right.",
+						"Every text block is right-to-left. Code always stays left-to-right.",
+						"Off: Claude Code's original panel is restored."
+					],
+					"default": "auto",
+					"markdownDescription": "Text direction in the Claude Code panel. Changing it asks you to reload the window."
+				},
+				"claudeCodeRtl.planPreview": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "Apply RTL to Claude Code's **Plan preview** too."
+				},
+				"claudeCodeRtl.textFont": {
+					"type": "string",
+					"default": "",
+					"markdownDescription": "Font for right-to-left text (for example `Heebo`, `Rubik`, `Vazirmatn`). Leave empty to keep Claude Code's font. The font must be installed on your computer."
+				},
+				"claudeCodeRtl.showStatusBar": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "Show the RTL mode in the status bar."
+				}
+			}
+		},
+		"commands": [
+			{
+				"command": "claudeCodeRtl.pickMode",
+				"title": "Choose Text Direction Mode",
+				"category": "Claude Code RTL"
+			},
+			{
+				"command": "claudeCodeRtl.enableAuto",
+				"title": "Auto Direction (Recommended)",
+				"category": "Claude Code RTL"
+			},
+			{
+				"command": "claudeCodeRtl.enableAlways",
+				"title": "Always Right-to-Left",
+				"category": "Claude Code RTL"
+			},
+			{
+				"command": "claudeCodeRtl.disable",
+				"title": "Turn Off",
+				"category": "Claude Code RTL"
+			},
+			{
+				"command": "claudeCodeRtl.repair",
+				"title": "Repair (Re-apply to Claude Code)",
+				"category": "Claude Code RTL"
+			},
+			{
+				"command": "claudeCodeRtl.status",
+				"title": "Show Status",
+				"category": "Claude Code RTL"
+			}
+		]
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run build",
+		"vscode:uninstall": "node ./dist/uninstall.js",
+		"build": "node esbuild.mjs --production",
+		"watch": "node esbuild.mjs --watch",
+		"typecheck": "tsc --noEmit",
+		"test": "node --test --experimental-strip-types test/*.test.ts",
+		"package": "vsce package --no-dependencies"
+	},
+	"devDependencies": {
+		"@types/jsdom": "^30.0.0",
+		"@types/node": "^20.0.0",
+		"@types/vscode": "^1.94.0",
+		"@vscode/vsce": "^3.0.0",
+		"esbuild": "^0.28.0",
+		"jsdom": "^26.0.0",
+		"typescript": "^5.6.0"
+	},
+	"icon": "icon.png"
+}
