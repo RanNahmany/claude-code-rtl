@@ -2,9 +2,9 @@
 
 **Right-to-left Hebrew, Arabic and Persian (Farsi) for Claude Code in VS Code.** Answers, AskUserQuestion, the Plan preview and the prompt box read right-to-left, and code stays left-to-right. Built for the current Claude Code extension, including its new look.
 
-[![Version](https://img.shields.io/visual-studio-marketplace/v/ran-nahmany.claude-code-rtl?label=Marketplace&color=D97757)](https://marketplace.visualstudio.com/items?itemName=ran-nahmany.claude-code-rtl)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/ran-nahmany.claude-code-rtl?color=D97757)](https://marketplace.visualstudio.com/items?itemName=ran-nahmany.claude-code-rtl)
-[![Rating](https://img.shields.io/visual-studio-marketplace/r/ran-nahmany.claude-code-rtl?color=D97757)](https://marketplace.visualstudio.com/items?itemName=ran-nahmany.claude-code-rtl&ssr=false#review-details)
+[![Version](https://vsmarketplacebadges.dev/version-short/ran-nahmany.claude-code-rtl.svg?color=D97757&label=Marketplace)](https://marketplace.visualstudio.com/items?itemName=ran-nahmany.claude-code-rtl)
+[![Installs](https://vsmarketplacebadges.dev/installs-short/ran-nahmany.claude-code-rtl.svg?color=D97757)](https://marketplace.visualstudio.com/items?itemName=ran-nahmany.claude-code-rtl)
+[![Rating](https://vsmarketplacebadges.dev/rating-star/ran-nahmany.claude-code-rtl.svg?color=D97757)](https://marketplace.visualstudio.com/items?itemName=ran-nahmany.claude-code-rtl&ssr=false#review-details)
 
 [עברית](#עברית) · [العربية](#العربية) · [فارسی](#فارسی)
 
@@ -108,7 +108,7 @@ Tested on VS Code 1.150 (macOS) with Claude Code 2.1.355, new look. It runs wher
 ### מה זה מתקן
 
 - **חלון השאלות של Claude (AskUserQuestion) בעברית.** כל החלון מתהפך: הלשוניות, המספרים, העיגולים ותיבות הסימון עוברים לימין, והתצוגה המקדימה של כל תשובה נקראת מימין לשמאל.
-- **משפטים שמתחילים באנגלית.** "Claude Code הוא כלי ש..." הוא משפט בעברית, והתוסף מציג אותו מימין לשמאל. קוד, נתיבי קבצים וקישורים בתוך המשפט לא משנים את הכיוון.
+- **משפטים שמתחילים באנגלית.** משפט בעברית שפותח במילה באנגלית, למשל כזה שמתחיל ב-Claude Code, מוצג מימין לשמאל כמו שצריך. קוד, נתיבי קבצים וקישורים בתוך המשפט לא משנים את הכיוון.
 - **תשובות.** כל פסקה, כותרת, רשימה, ציטוט וטבלה מקבלים כיוון לפי הטקסט שלהם. המספרים ברשימה ממוספרת נשארים צמודים לטקסט.
 - **תיבת הכתיבה** מחליפה כיוון תוך כדי הקלדה, וגם תשובה חופשית ב-Other.
 - **תצוגת ה-Plan** מוצגת מימין לשמאל, כולל טבלאות.
@@ -149,7 +149,7 @@ Tested on VS Code 1.150 (macOS) with Claude Code 2.1.355, new look. It runs wher
 ### ماذا يُصلح
 
 - **نافذة أسئلة Claude (AskUserQuestion) بالعربية:** تنقلب النافذة بالكامل، فتنتقل الأرقام وأزرار الاختيار إلى اليمين، وتُقرأ المعاينة من اليمين إلى اليسار.
-- **الجمل التي تبدأ بكلمة إنجليزية** مثل "Claude Code هو أداة..." تظهر من اليمين إلى اليسار.
+- **الجمل العربية التي تبدأ بكلمة إنجليزية**، مثل جملة تبدأ بـ Claude Code، تظهر من اليمين إلى اليسار كما يجب.
 - **الإجابات:** كل فقرة وعنوان وقائمة وجدول يأخذ اتجاهه حسب نصه.
 - **مربع الكتابة** يغيّر اتجاهه أثناء الكتابة.
 - **الكود يبقى من اليسار إلى اليمين.**
