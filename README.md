@@ -2,9 +2,9 @@
 
 **Right-to-left Hebrew, Arabic and Persian (Farsi) for Claude Code in VS Code.** Answers, AskUserQuestion, the Plan preview and the prompt box read right-to-left, and code stays left-to-right. Built for the current Claude Code extension, including its new look.
 
-[![Version](https://vsmarketplacebadges.dev/version-short/RanNahmany.claude-code-rtl.svg?color=D97757&label=Marketplace)](https://marketplace.visualstudio.com/items?itemName=RanNahmany.claude-code-rtl)
-[![Installs](https://vsmarketplacebadges.dev/installs-short/RanNahmany.claude-code-rtl.svg?color=D97757)](https://marketplace.visualstudio.com/items?itemName=RanNahmany.claude-code-rtl)
-[![Rating](https://vsmarketplacebadges.dev/rating-star/RanNahmany.claude-code-rtl.svg?color=D97757)](https://marketplace.visualstudio.com/items?itemName=RanNahmany.claude-code-rtl&ssr=false#review-details)
+[![Version](https://vsmarketplacebadges.dev/version-short/RanNahmany.claude-code-rtl-hebrew.svg?color=D97757&label=Marketplace)](https://marketplace.visualstudio.com/items?itemName=RanNahmany.claude-code-rtl-hebrew)
+[![Installs](https://vsmarketplacebadges.dev/installs-short/RanNahmany.claude-code-rtl-hebrew.svg?color=D97757)](https://marketplace.visualstudio.com/items?itemName=RanNahmany.claude-code-rtl-hebrew)
+[![Rating](https://vsmarketplacebadges.dev/rating-star/RanNahmany.claude-code-rtl-hebrew.svg?color=D97757)](https://marketplace.visualstudio.com/items?itemName=RanNahmany.claude-code-rtl-hebrew&ssr=false#review-details)
 
 [עברית](#עברית) · [العربية](#العربية) · [فارسی](#فارسی)
 
@@ -12,7 +12,7 @@
 
 ## Install
 
-1. Install **Claude Code RTL Support (Hebrew)** from the Extensions view, or run `ext install RanNahmany.claude-code-rtl` in Quick Open (`Ctrl+P` / `Cmd+P`).
+1. Install **Claude Code RTL Support (Hebrew)** from the Extensions view, or run `ext install RanNahmany.claude-code-rtl-hebrew` in Quick Open (`Ctrl+P` / `Cmd+P`).
 2. Click **Reload Window** when it asks.
 
 That's it. There is nothing to configure.

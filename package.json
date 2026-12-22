@@ -1,5 +1,5 @@
 {
-	"name": "claude-code-rtl",
+	"name": "claude-code-rtl-hebrew",
 	"displayName": "Claude Code RTL Support (Hebrew)",
 	"description": "RTL for Claude Code in VS Code: Hebrew, Arabic & Persian (Farsi) right-to-left in the chat, AskUserQuestion, Plan preview & prompt box. Code stays LTR. Works with the new look.",
 	"version": "1.0.0",
